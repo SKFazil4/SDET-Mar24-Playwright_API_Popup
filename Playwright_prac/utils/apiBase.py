@@ -33,4 +33,4 @@ class APIUtils:
                                             "Content-Type":"application/json"
                                         })
 
-        print(response.json())
+        return response.json()

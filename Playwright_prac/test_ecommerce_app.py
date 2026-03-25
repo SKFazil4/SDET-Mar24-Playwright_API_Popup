@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright, Playwright
+from playwright.sync_api import Playwright, expect
 
 from utils.apiBase import APIUtils
 
@@ -9,7 +9,7 @@ def test_e2e_web_api(playwright: Playwright):
 
     #create_order
     api_utils = APIUtils()
-    api_utils.create_order(playwright)
+    response = api_utils.create_order(playwright)
 
     #login
     page.goto("https://rahulshettyacademy.com/client")
@@ -18,3 +18,6 @@ def test_e2e_web_api(playwright: Playwright):
     page.locator("#login").click()
 
     #order history
+    page.get_by_role("button", name="ORDERS").click()
+    order_id = response["orders"][0]
+    expect(page.get_by_text(order_id)).to_be_visible()
